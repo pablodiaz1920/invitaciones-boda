@@ -81,10 +81,25 @@
         </audio>
     </div>
 
+    <!-- Menú Lateral Móvil (Hamburguesa) -->
+    <div id="mobile-menu" class="fixed inset-0 bg-wedding-dark/95 z-50 transform translate-x-full transition-transform duration-300 md:hidden flex flex-col justify-center items-center space-y-8 text-xl font-title text-white">
+        <button id="close-menu-btn" class="absolute top-6 right-6 text-3xl text-white hover:text-pirate-gold transition">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <a href="#inicio" class="hover:text-pirate-gold transition text-lg" onclick="toggleMenu()">Inicio</a>
+        <a href="#historia" class="hover:text-pirate-gold transition text-lg" onclick="toggleMenu()">Nuestra Alianza</a>
+        <a href="#detalles" class="hover:text-pirate-gold transition text-lg" onclick="toggleMenu()">Cuándo & Dónde</a>
+        <a href="#itinerario" class="hover:text-pirate-gold transition text-lg" onclick="toggleMenu()">Itinerario</a>
+        <a href="#regalos" class="hover:text-pirate-gold transition text-lg" onclick="toggleMenu()">Regalos</a>
+        <a href="#rsvp" class="bg-gradient-to-r from-pirate-red to-ninja-red px-6 py-2.5 rounded-full font-bold uppercase tracking-wider text-sm shadow-md" onclick="toggleMenu()">Confirmar</a>
+    </div>
+
     <!-- Navegación optimizada -->
-    <header class="sticky top-0 z-40 backdrop-blur-md bg-white/80 border-b border-rose-100 py-3 px-6 shadow-sm">
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-white/80 border-b border-rose-100 py-3 px-4 md:px-6 shadow-sm">
         <div class="max-w-6xl mx-auto flex justify-between items-center">
             <a href="#" class="font-title text-wedding-rose text-lg md:text-2xl font-bold tracking-wider">D & P</a>
+            
+            <!-- Navegación de Escritorio -->
             <nav class="hidden md:flex space-x-6 text-sm font-semibold tracking-wider uppercase">
                 <a href="#inicio" class="hover:text-wedding-rose transition">Inicio</a>
                 <a href="#historia" class="hover:text-wedding-rose transition">Nuestra Alianza</a>
@@ -93,67 +108,75 @@
                 <a href="#regalos" class="hover:text-wedding-rose transition">Regalos</a>
                 <a href="#rsvp" class="hover:text-wedding-rose transition">Confirmar</a>
             </nav>
-            <a href="#rsvp" class="bg-gradient-to-r from-pirate-red to-ninja-red text-white hover:scale-105 active:scale-95 transition px-4 py-2 rounded-full text-xs md:text-sm uppercase tracking-wider font-bold shadow-md">
-                Confirmar Asistencia
-            </a>
+
+            <div class="flex items-center space-x-2">
+                <a href="#rsvp" class="hidden sm:inline-block bg-gradient-to-r from-pirate-red to-ninja-red text-white hover:scale-105 active:scale-95 transition px-4 py-2 rounded-full text-xs md:text-sm uppercase tracking-wider font-bold shadow-md">
+                    Confirmar Asistencia
+                </a>
+                
+                <!-- Botón Hamburguesa Móvil -->
+                <button id="open-menu-btn" class="md:hidden text-wedding-rose text-2xl p-2 focus:outline-none" aria-label="Abrir menú">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
         </div>
     </header>
 
     <!-- SECTION 1: HERO / PORTADA -->
-    <section id="inicio" class="relative min-h-screen flex items-center justify-center pt-8 pb-16 px-4 md:px-8">
+    <section id="inicio" class="relative min-h-screen flex items-center justify-center pt-6 pb-12 px-4 md:px-8">
         <div class="max-w-5xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             
             <!-- Ilustración Principal Con Fondo (Invitaciones2.jpeg) -->
             <div class="lg:col-span-7 flex justify-center order-1 lg:order-2 relative px-4">
-                <div class="relative max-w-md md:max-w-lg w-full rounded-2xl overflow-hidden shadow-2xl anime-border bg-gradient-to-b from-white to-orange-50 transform hover:scale-[1.02] transition-transform duration-500">
+                <div class="relative max-w-sm md:max-w-lg w-full rounded-2xl overflow-hidden shadow-2xl anime-border bg-gradient-to-b from-white to-orange-50 transform hover:scale-[1.02] transition-transform duration-500">
                     <img src="Invitaciones2.jpeg" alt="Débora y Pablo en Konoha" class="w-full h-auto object-cover" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=1000';">
-                    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-6 text-white text-center">
-                        <span class="text-xs md:text-sm tracking-widest uppercase font-semibold text-pirate-gold">Konoha & Grand Line se unen</span>
-                        <h3 class="font-serifElegant italic text-lg md:text-xl mt-1">"Nuestro camino ninja es amarnos para siempre"</h3>
+                    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-4 md:p-6 text-white text-center">
+                        <span class="text-xxs md:text-sm tracking-widest uppercase font-semibold text-pirate-gold">Konoha & Grand Line se unen</span>
+                        <h3 class="font-serifElegant italic text-sm md:text-xl mt-1">"Nuestro camino ninja es amarnos para siempre"</h3>
                     </div>
                 </div>
-                <!-- Elementos decorativos flotantes -->
-                <div class="absolute -top-4 -left-4 w-16 h-16 bg-pirate-red rounded-full flex items-center justify-center text-white text-2xl shadow-lg animate-bounce">
+                <!-- Elementos decorativos flotantes (Adaptados en tamaño para móvil) -->
+                <div class="absolute -top-3 -left-2 w-12 h-12 md:w-16 md:h-16 bg-pirate-red rounded-full flex items-center justify-center text-white text-lg md:text-2xl shadow-lg animate-bounce">
                     <i class="fa-solid fa-anchor"></i>
                 </div>
-                <div class="absolute -bottom-4 -right-4 w-16 h-16 bg-wedding-gold rounded-full flex items-center justify-center text-white text-2xl shadow-lg animate-bounce" style="animation-delay: 300ms;">
+                <div class="absolute -bottom-3 -right-2 w-12 h-12 md:w-16 md:h-16 bg-wedding-gold rounded-full flex items-center justify-center text-white text-lg md:text-2xl shadow-lg animate-bounce" style="animation-delay: 300ms;">
                     <i class="fa-solid fa-leaf"></i>
                 </div>
             </div>
 
             <!-- Información Principal -->
-            <div class="lg:col-span-5 text-center lg:text-left space-y-6 order-2 lg:order-1">
-                <div class="inline-block px-4 py-1.5 rounded-full bg-rose-100 text-wedding-rose text-xs tracking-widest font-bold uppercase">
+            <div class="lg:col-span-5 text-center lg:text-left space-y-6 order-2 lg:order-1 px-2">
+                <div class="inline-block px-4 py-1.5 rounded-full bg-rose-100 text-wedding-rose text-xxs md:text-xs tracking-widest font-bold uppercase">
                     ¡La Gran Alianza Shinobi-Pirata!
                 </div>
-                <h1 class="font-title text-4xl md:text-5xl lg:text-6xl text-wedding-rose leading-tight">
+                <h1 class="font-title text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-wedding-rose leading-tight">
                     Débora <br>
-                    <span class="text-2xl md:text-3xl font-serifElegant font-light italic text-wedding-gold block my-2">&</span> 
+                    <span class="text-xl md:text-3xl font-serifElegant font-light italic text-wedding-gold block my-1 md:my-2">&</span> 
                     Pablo
                 </h1>
-                <p class="font-serifElegant text-lg md:text-xl text-stone-700 italic">
+                <p class="font-serifElegant text-base md:text-xl text-stone-700 italic">
                     ¡Hemos decidido emprender el viaje más importante de nuestras vidas y queremos que seas parte de nuestra tripulación!
                 </p>
 
                 <!-- Fecha Destacada Actualizada (30 de Enero de 2027) -->
-                <div class="p-4 rounded-xl bg-orange-50 border border-orange-200 inline-flex items-center space-x-4 mx-auto lg:mx-0">
-                    <div class="text-center bg-wedding-rose text-white rounded-lg p-2 min-w-[70px]">
-                        <span class="block text-xs uppercase font-bold tracking-wider">ENE</span>
-                        <span class="block text-2xl font-bold font-title">30</span>
+                <div class="p-3 md:p-4 rounded-xl bg-orange-50 border border-orange-200 inline-flex items-center space-x-4 mx-auto lg:mx-0">
+                    <div class="text-center bg-wedding-rose text-white rounded-lg p-2 min-w-[60px] md:min-w-[70px]">
+                        <span class="block text-xxs uppercase font-bold tracking-wider">ENE</span>
+                        <span class="block text-xl md:text-2xl font-bold font-title">30</span>
                     </div>
                     <div class="text-left">
-                        <p class="font-bold text-stone-800 uppercase tracking-widest text-sm">Sábado de Bodas</p>
-                        <p class="text-xs text-stone-600">Konoha Village / Santo Domingo (2027)</p>
+                        <p class="font-bold text-stone-800 uppercase tracking-widest text-xs md:text-sm">Sábado de Bodas</p>
+                        <p class="text-xxs md:text-xs text-stone-600">Konoha Village / Santo Domingo (2027)</p>
                     </div>
                 </div>
 
                 <!-- Botones de Acción -->
-                <div class="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start pt-4">
-                    <a href="#rsvp" class="bg-gradient-to-r from-pirate-red to-ninja-red text-white hover:scale-105 active:scale-95 transition shadow-lg px-8 py-3.5 rounded-full font-bold uppercase tracking-wider text-sm flex items-center justify-center space-x-2">
+                <div class="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start pt-2">
+                    <a href="#rsvp" class="bg-gradient-to-r from-pirate-red to-ninja-red text-white hover:scale-105 active:scale-95 transition shadow-lg px-6 py-3 rounded-full font-bold uppercase tracking-wider text-xs md:text-sm flex items-center justify-center space-x-2">
                         <i class="fa-solid fa-envelope-open-text"></i>
                         <span>Confirmar Asistencia</span>
                     </a>
-                    <a href="#detalles" class="px-8 py-3.5 rounded-full border border-rose-300 hover:border-rose-500 text-wedding-rose font-bold uppercase tracking-wider text-sm hover:bg-rose-50 transition flex items-center justify-center space-x-2">
+                    <a href="#detalles" class="px-6 py-3 rounded-full border border-rose-300 hover:border-rose-500 text-wedding-rose font-bold uppercase tracking-wider text-xs md:text-sm hover:bg-rose-50 transition flex items-center justify-center space-x-2">
                         <i class="fa-solid fa-compass"></i>
                         <span>Ver Coordenadas</span>
                     </a>
@@ -163,44 +186,44 @@
     </section>
 
     <!-- SECTION 2: CUENTA REGRESIVA -->
-    <section class="bg-gradient-to-r from-red-950 via-rose-950 to-stone-950 text-white py-12 px-6 shadow-xl relative overflow-hidden">
+    <section class="bg-gradient-to-r from-red-950 via-rose-950 to-stone-950 text-white py-10 px-4 md:px-6 shadow-xl relative overflow-hidden">
         <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-amber-500/10 via-transparent to-transparent"></div>
         <div class="max-w-4xl mx-auto text-center relative z-10">
-            <h3 class="font-title text-pirate-gold text-sm md:text-base tracking-widest uppercase mb-6">Comienza la cuenta regresiva para zarpar</h3>
+            <h3 class="font-title text-pirate-gold text-xs md:text-base tracking-widest uppercase mb-6">Comienza la cuenta regresiva para zarpar</h3>
             
-            <!-- Contador de Tiempo -->
+            <!-- Contador de Tiempo (Optimizado para pantallas ultraestrechas) -->
             <div class="grid grid-cols-4 gap-2 md:gap-6 max-w-2xl mx-auto">
-                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-3 md:p-6 border border-white/10">
-                    <span id="days" class="block text-3xl md:text-5xl font-title font-bold text-pirate-gold">00</span>
-                    <span class="text-xxs md:text-xs uppercase tracking-widest text-stone-300 font-semibold mt-1 block">Días</span>
+                <div class="bg-white/10 backdrop-blur-md rounded-xl md:rounded-2xl p-2.5 md:p-6 border border-white/10">
+                    <span id="days" class="block text-xl sm:text-3xl md:text-5xl font-title font-bold text-pirate-gold">00</span>
+                    <span class="text-[9px] md:text-xs uppercase tracking-widest text-stone-300 font-semibold mt-1 block">Días</span>
                 </div>
-                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-3 md:p-6 border border-white/10">
-                    <span id="hours" class="block text-3xl md:text-5xl font-title font-bold text-pirate-gold">00</span>
-                    <span class="text-xxs md:text-xs uppercase tracking-widest text-stone-300 font-semibold mt-1 block">Horas</span>
+                <div class="bg-white/10 backdrop-blur-md rounded-xl md:rounded-2xl p-2.5 md:p-6 border border-white/10">
+                    <span id="hours" class="block text-xl sm:text-3xl md:text-5xl font-title font-bold text-pirate-gold">00</span>
+                    <span class="text-[9px] md:text-xs uppercase tracking-widest text-stone-300 font-semibold mt-1 block">Horas</span>
                 </div>
-                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-3 md:p-6 border border-white/10">
-                    <span id="minutes" class="block text-3xl md:text-5xl font-title font-bold text-pirate-gold">00</span>
-                    <span class="text-xxs md:text-xs uppercase tracking-widest text-stone-300 font-semibold mt-1 block">Minutos</span>
+                <div class="bg-white/10 backdrop-blur-md rounded-xl md:rounded-2xl p-2.5 md:p-6 border border-white/10">
+                    <span id="minutes" class="block text-xl sm:text-3xl md:text-5xl font-title font-bold text-pirate-gold">00</span>
+                    <span class="text-[9px] md:text-xs uppercase tracking-widest text-stone-300 font-semibold mt-1 block">Mins</span>
                 </div>
-                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-3 md:p-6 border border-white/10">
-                    <span id="seconds" class="block text-3xl md:text-5xl font-title font-bold text-pirate-gold">00</span>
-                    <span class="text-xxs md:text-xs uppercase tracking-widest text-stone-300 font-semibold mt-1 block">Segundos</span>
+                <div class="bg-white/10 backdrop-blur-md rounded-xl md:rounded-2xl p-2.5 md:p-6 border border-white/10">
+                    <span id="seconds" class="block text-xl sm:text-3xl md:text-5xl font-title font-bold text-pirate-gold">00</span>
+                    <span class="text-[9px] md:text-xs uppercase tracking-widest text-stone-300 font-semibold mt-1 block">Segs</span>
                 </div>
             </div>
             
-            <p class="mt-8 italic font-serifElegant text-stone-300 text-sm md:text-base">"¡Incluso si la tormenta es grande, navegaremos con la fuerza de un Hokage!"</p>
+            <p class="mt-8 italic font-serifElegant text-stone-300 text-xs md:text-base">"¡Incluso si la tormenta es grande, navegaremos con la fuerza de un Hokage!"</p>
         </div>
     </section>
 
     <!-- SECTION 3: NUESTRA ALIANZA / HISTORIA -->
-    <section id="historia" class="py-20 px-6 max-w-6xl mx-auto">
-        <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
-            <h2 class="font-title text-3xl md:text-4xl text-wedding-rose">La Historia de Nuestra Alianza</h2>
+    <section id="historia" class="py-12 md:py-20 px-4 md:px-6 max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-10 md:mb-16 space-y-3">
+            <h2 class="font-title text-2xl sm:text-3xl md:text-4xl text-wedding-rose">La Historia de Nuestra Alianza</h2>
             <div class="h-1 w-24 bg-wedding-gold mx-auto rounded-full"></div>
-            <p class="text-stone-600 font-serifElegant italic">Cómo un pirata soñador y la Hokage de Konoha decidieron unir sus mundos.</p>
+            <p class="text-stone-600 font-serifElegant text-sm md:text-base italic">Cómo un pirata soñador y la Hokage de Konoha decidieron unir sus mundos.</p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <!-- Ilustración Personajes Solos (Invitaciones.jpeg) -->
             <div class="lg:col-span-5 flex justify-center">
                 <div class="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-amber-400 p-2 bg-amber-50 max-w-xs md:max-w-sm">
@@ -213,35 +236,35 @@
 
             <!-- Bitácora de Viaje -->
             <div class="lg:col-span-7 space-y-6">
-                <div class="bg-ninja-cream p-6 md:p-8 rounded-2xl shadow-lg border border-orange-200 relative">
-                    <div class="absolute top-4 right-4 text-orange-900/10 text-7xl font-title"><i class="fa-solid fa-scroll"></i></div>
+                <div class="bg-ninja-cream p-5 md:p-8 rounded-2xl shadow-lg border border-orange-200 relative">
+                    <div class="absolute top-4 right-4 text-orange-900/10 text-6xl md:text-7xl font-title"><i class="fa-solid fa-scroll"></i></div>
                     
-                    <h3 class="font-title text-wedding-rose text-xl flex items-center space-x-2">
+                    <h3 class="font-title text-wedding-rose text-lg md:text-xl flex items-center space-x-2">
                         <i class="fa-solid fa-map text-wedding-gold"></i>
                         <span>Bitácora de Viaje: El Encuentro</span>
                     </h3>
-                    <p class="text-stone-700 leading-relaxed mt-4">
+                    <p class="text-stone-700 text-sm md:text-base leading-relaxed mt-4">
                         Él andaba navegando las aguas turbulentas del destino, buscando su tesoro preciado y proclamando que sería el próximo Rey de los Piratas. Ella, entrenando arduamente en Konoha, asumiendo con valentía su camino de Hokage para proteger y guiar a los suyos.
                     </p>
-                    <p class="text-stone-700 leading-relaxed mt-4">
+                    <p class="text-stone-700 text-sm md:text-base leading-relaxed mt-4">
                         Ninguno imaginó que en el mapa de la Gran Ruta Marítima existía un punto de convergencia donde el mar y la tierra de fuego se cruzaban. Al mirarse por primera vez, supieron que no necesitaban mapas ni pergaminos antiguos: **habían encontrado su One Piece.**
                     </p>
-                    <p class="text-stone-700 leading-relaxed mt-4 font-semibold italic text-wedding-rose">
+                    <p class="text-stone-700 text-sm md:text-base leading-relaxed mt-4 font-semibold italic text-wedding-rose">
                         "¡Este amor no se hundirá con ninguna tormenta, y nuestro Camino Ninja es mantenernos juntos hasta el fin de la eternidad!"
                     </p>
                 </div>
 
-                <!-- Stats Divertidos de la Pareja -->
-                <div class="grid grid-cols-2 gap-4">
-                    <div class="bg-white p-5 rounded-xl shadow-md border-l-4 border-red-500">
-                        <span class="text-xs uppercase font-bold text-stone-500 tracking-wider">Recompensa por Pablo</span>
-                        <p class="text-2xl font-bold font-title text-wedding-rose mt-1">3,000,000,000 <span class="text-xs">Berries</span></p>
-                        <p class="text-xs text-stone-600 mt-1">Cargos: Robar el corazón de la Hokage.</p>
+                <!-- Stats Divertidos de la Pareja (Optimizado para móvil en 1 columna, tablet en 2) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-white p-4 md:p-5 rounded-xl shadow-md border-l-4 border-red-500">
+                        <span class="text-xxs uppercase font-bold text-stone-500 tracking-wider">Recompensa por Pablo</span>
+                        <p class="text-xl md:text-2xl font-bold font-title text-wedding-rose mt-1">3,000,000,000 <span class="text-xs">Berries</span></p>
+                        <p class="text-xxs text-stone-600 mt-1">Cargos: Robar el corazón de la Hokage.</p>
                     </div>
-                    <div class="bg-white p-5 rounded-xl shadow-md border-l-4 border-purple-800">
-                        <span class="text-xs uppercase font-bold text-stone-500 tracking-wider">Nivel de Chakra - Débora</span>
-                        <p class="text-2xl font-bold font-title text-ninja-purple mt-1">Rango Kage</p>
-                        <p class="text-xs text-stone-600 mt-1">Habilidad: Jutsu de Enlace de Almas Eternas.</p>
+                    <div class="bg-white p-4 md:p-5 rounded-xl shadow-md border-l-4 border-purple-800">
+                        <span class="text-xxs uppercase font-bold text-stone-500 tracking-wider">Nivel de Chakra - Débora</span>
+                        <p class="text-xl md:text-2xl font-bold font-title text-ninja-purple mt-1">Rango Kage</p>
+                        <p class="text-xxs text-stone-600 mt-1">Habilidad: Jutsu de Enlace de Almas Eternas.</p>
                     </div>
                 </div>
             </div>
@@ -249,17 +272,17 @@
     </section>
 
     <!-- SECTION 4: DETALLES (CUÁNDO Y DÓNDE) -->
-    <section id="detalles" class="py-20 bg-rose-50/50 px-6">
+    <section id="detalles" class="py-12 md:py-20 bg-rose-50/50 px-4 md:px-6">
         <div class="max-w-6xl mx-auto">
-            <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
-                <h2 class="font-title text-3xl md:text-4xl text-wedding-rose">Coordenadas de la Ceremonia</h2>
+            <div class="text-center max-w-2xl mx-auto mb-10 md:mb-16 space-y-3">
+                <h2 class="font-title text-2xl sm:text-3xl md:text-4xl text-wedding-rose">Coordenadas de la Ceremonia</h2>
                 <div class="h-1 w-24 bg-wedding-gold mx-auto rounded-full"></div>
-                <p class="text-stone-600 font-serifElegant italic">Todo listo para el gran desembarque y la ceremonia de la alianza.</p>
+                <p class="text-stone-600 font-serifElegant text-sm md:text-base italic">Todo listo para el gran desembarque y la ceremonia de la alianza.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
                 <!-- Tarjeta 1: Ceremonia -->
-                <div class="bg-white rounded-2xl p-8 shadow-xl border border-rose-100 flex flex-col justify-between items-center text-center relative overflow-hidden group">
+                <div class="bg-white rounded-2xl p-6 md:p-8 shadow-xl border border-rose-100 flex flex-col justify-between items-center text-center relative overflow-hidden group">
                     <div class="absolute -top-10 -right-10 w-24 h-24 bg-rose-100 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
                     
                     <div class="relative z-10 space-y-4">
@@ -282,7 +305,7 @@
                 </div>
 
                 <!-- Tarjeta 2: Recepción -->
-                <div class="bg-white rounded-2xl p-8 shadow-xl border border-amber-100 flex flex-col justify-between items-center text-center relative overflow-hidden group">
+                <div class="bg-white rounded-2xl p-6 md:p-8 shadow-xl border border-amber-100 flex flex-col justify-between items-center text-center relative overflow-hidden group">
                     <div class="absolute -top-10 -right-10 w-24 h-24 bg-amber-100 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
                     
                     <div class="relative z-10 space-y-4">
@@ -305,8 +328,8 @@
                 </div>
             </div>
 
-            <!-- Código de Vestimenta -->
-            <div class="mt-16 bg-white p-8 rounded-2xl max-w-4xl mx-auto shadow-md border border-rose-100 text-center space-y-4">
+            <!-- Código de Vestimenta (Optimizado espacio en móvil) -->
+            <div class="mt-8 md:mt-16 bg-white p-5 md:p-8 rounded-2xl max-w-4xl mx-auto shadow-md border border-rose-100 text-center space-y-4">
                 <div class="text-wedding-rose text-3xl"><i class="fa-solid fa-user-tie"></i></div>
                 <h3 class="font-title text-xl text-wedding-rose">Código de Vestimenta</h3>
                 <p class="text-wedding-gold font-bold tracking-widest uppercase text-xs">Formal / Elegante</p>
@@ -318,127 +341,127 @@
     </section>
 
     <!-- SECTION 5: ITINERARIO -->
-    <section id="itinerario" class="py-20 px-6 max-w-4xl mx-auto">
-        <div class="text-center mb-16 space-y-4">
-            <h2 class="font-title text-3xl md:text-4xl text-wedding-rose">Plan de la Misión</h2>
+    <section id="itinerario" class="py-12 md:py-20 px-4 md:px-6 max-w-4xl mx-auto">
+        <div class="text-center mb-10 md:mb-16 space-y-3">
+            <h2 class="font-title text-2xl sm:text-3xl md:text-4xl text-wedding-rose">Plan de la Misión</h2>
             <div class="h-1 w-24 bg-wedding-gold mx-auto rounded-full"></div>
-            <p class="text-stone-600 font-serifElegant italic">La ruta de la aventura para nuestro gran día.</p>
+            <p class="text-stone-600 font-serifElegant text-sm md:text-base italic">La ruta de la aventura para nuestro gran día.</p>
         </div>
 
-        <!-- Línea de Tiempo -->
+        <!-- Línea de Tiempo (Márgenes optimizados para móvil) -->
         <div class="relative border-l-2 border-rose-200 ml-4 md:ml-32 space-y-12">
             <!-- Evento 1 -->
-            <div class="relative pl-8 md:pl-12">
+            <div class="relative pl-6 md:pl-12">
                 <span class="absolute -left-4 top-1.5 bg-wedding-rose text-white w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shadow-md">
                     1
                 </span>
                 <span class="hidden md:block absolute -left-28 top-2 text-right w-20 font-title text-wedding-rose text-sm font-bold">5:00 PM</span>
-                <div class="bg-white p-6 rounded-xl shadow-sm border border-rose-50">
+                <div class="bg-white p-5 md:p-6 rounded-xl shadow-sm border border-rose-50">
                     <span class="md:hidden block font-title text-wedding-rose text-xs font-bold mb-1">5:00 PM</span>
-                    <h4 class="font-title text-md text-stone-900 flex items-center space-x-2">
+                    <h4 class="font-title text-sm md:text-md text-stone-900 flex items-center space-x-2">
                         <i class="fa-solid fa-door-open text-wedding-rose"></i>
                         <span>Recepción de los Invitados</span>
                     </h4>
-                    <p class="text-stone-600 text-sm mt-2">La tripulación y la alianza shinobi comienzan a llegar a la locación.</p>
+                    <p class="text-stone-600 text-xs md:text-sm mt-2">La tripulación y la alianza shinobi comienzan a llegar a la locación.</p>
                 </div>
             </div>
 
             <!-- Evento 2 -->
-            <div class="relative pl-8 md:pl-12">
+            <div class="relative pl-6 md:pl-12">
                 <span class="absolute -left-4 top-1.5 bg-wedding-gold text-white w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shadow-md">
                     2
                 </span>
                 <span class="hidden md:block absolute -left-28 top-2 text-right w-20 font-title text-wedding-rose text-sm font-bold">5:30 PM</span>
-                <div class="bg-white p-6 rounded-xl shadow-sm border border-rose-50">
+                <div class="bg-white p-5 md:p-6 rounded-xl shadow-sm border border-rose-50">
                     <span class="md:hidden block font-title text-wedding-rose text-xs font-bold mb-1">5:30 PM</span>
-                    <h4 class="font-title text-md text-stone-900 flex items-center space-x-2">
+                    <h4 class="font-title text-sm md:text-md text-stone-900 flex items-center space-x-2">
                         <i class="fa-solid fa-scroll text-wedding-gold"></i>
                         <span>La Ceremonia de Alianza</span>
                     </h4>
-                    <p class="text-stone-600 text-sm mt-2">Intercambio de votos, anillos y el juramento ninja de amor incondicional.</p>
+                    <p class="text-stone-600 text-xs md:text-sm mt-2">Intercambio de votos, anillos y el juramento ninja de amor incondicional.</p>
                 </div>
             </div>
 
             <!-- Evento 3 -->
-            <div class="relative pl-8 md:pl-12">
+            <div class="relative pl-6 md:pl-12">
                 <span class="absolute -left-4 top-1.5 bg-wedding-rose text-white w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shadow-md">
                     3
                 </span>
                 <span class="hidden md:block absolute -left-28 top-2 text-right w-20 font-title text-wedding-rose text-sm font-bold">7:00 PM</span>
-                <div class="bg-white p-6 rounded-xl shadow-sm border border-rose-50">
+                <div class="bg-white p-5 md:p-6 rounded-xl shadow-sm border border-rose-50">
                     <span class="md:hidden block font-title text-wedding-rose text-xs font-bold mb-1">7:00 PM</span>
-                    <h4 class="font-title text-md text-stone-900 flex items-center space-x-2">
+                    <h4 class="font-title text-sm md:text-md text-stone-900 flex items-center space-x-2">
                         <i class="fa-solid fa-utensils text-wedding-rose"></i>
                         <span>El Gran Banquete</span>
                     </h4>
-                    <p class="text-stone-600 text-sm mt-2">¡Mucho ramen de Ichiraku y carne de bestia marina al estilo Luffy para recargar energías!</p>
+                    <p class="text-stone-600 text-xs md:text-sm mt-2">¡Mucho ramen de Ichiraku y carne de bestia marina al estilo Luffy para recargar energías!</p>
                 </div>
             </div>
 
             <!-- Evento 4 -->
-            <div class="relative pl-8 md:pl-12">
+            <div class="relative pl-6 md:pl-12">
                 <span class="absolute -left-4 top-1.5 bg-wedding-gold text-white w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shadow-md">
                     4
                 </span>
                 <span class="hidden md:block absolute -left-28 top-2 text-right w-20 font-title text-wedding-rose text-sm font-bold">8:30 PM</span>
-                <div class="bg-white p-6 rounded-xl shadow-sm border border-rose-50">
+                <div class="bg-white p-5 md:p-6 rounded-xl shadow-sm border border-rose-50">
                     <span class="md:hidden block font-title text-wedding-rose text-xs font-bold mb-1">8:30 PM</span>
-                    <h4 class="font-title text-md text-stone-900 flex items-center space-x-2">
+                    <h4 class="font-title text-sm md:text-md text-stone-900 flex items-center space-x-2">
                         <i class="fa-solid fa-music text-wedding-gold"></i>
                         <span>Baile y Fiesta Libre</span>
                     </h4>
-                    <p class="text-stone-600 text-sm mt-2">¡Comienza la música, la celebración y el baile en honor al nuevo camino juntos!</p>
+                    <p class="text-stone-600 text-xs md:text-sm mt-2">¡Comienza la música, la celebración y el baile en honor al nuevo camino juntos!</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- SECTION 6: COFRE DE REGALOS -->
-    <section id="regalos" class="py-20 bg-amber-50/40 px-6">
+    <section id="regalos" class="py-12 md:py-20 bg-amber-50/40 px-4 md:px-6">
         <div class="max-w-6xl mx-auto">
-            <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
-                <h2 class="font-title text-3xl md:text-4xl text-wedding-rose">Mesa de Regalos & Tesoros</h2>
+            <div class="text-center max-w-2xl mx-auto mb-10 md:mb-16 space-y-3">
+                <h2 class="font-title text-2xl sm:text-3xl md:text-4xl text-wedding-rose">Mesa de Regalos & Tesoros</h2>
                 <div class="h-1 w-24 bg-wedding-gold mx-auto rounded-full"></div>
-                <p class="text-stone-600 font-serifElegant italic">Tu presencia es nuestro mejor regalo. Pero si deseas ayudarnos con nuestro nuevo hogar o luna de miel, puedes hacerlo a través de nuestras cuentas.</p>
+                <p class="text-stone-600 font-serifElegant text-sm md:text-base italic">Tu presencia es nuestro mejor regalo. Pero si deseas ayudarnos con nuestro nuevo hogar o luna de miel, puedes hacerlo a través de nuestras cuentas.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto">
                 <!-- Regalo Pablo (Cofre Pirata) -->
-                <div class="bg-white rounded-2xl p-6 shadow-lg card-pirate flex flex-col justify-between items-center text-center">
-                    <div class="space-y-4">
+                <div class="bg-white rounded-2xl p-5 md:p-6 shadow-lg card-pirate flex flex-col justify-between items-center text-center">
+                    <div class="space-y-4 w-full">
                         <div class="w-16 h-16 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center text-2xl mx-auto">
                             <i class="fa-solid fa-coins"></i>
                         </div>
                         <h4 class="font-title text-lg text-wedding-rose">El Cofre de Berries (Pablo)</h4>
-                        <p class="text-sm text-stone-600 font-sans">Para equipar nuestro barco y comprar suministros para la aventura de la luna de miel.</p>
+                        <p class="text-xs md:text-sm text-stone-600 font-sans">Para equipar nuestro barco y comprar suministros para la aventura de la luna de miel.</p>
                         
-                        <div class="bg-stone-50 p-4 rounded-xl text-left space-y-2 font-mono text-xs text-stone-700">
+                        <div class="bg-stone-50 p-4 rounded-xl text-left space-y-2 font-mono text-[10px] md:text-xs text-stone-700 overflow-x-auto">
                             <p><strong>Banco:</strong> Banco de la Gran Ruta S.A.</p>
                             <p><strong>Número de Cuenta:</strong> 1234-5678-9012 (Ahorros)</p>
                             <p><strong>Nombre:</strong> Pablo Díaz</p>
                         </div>
                     </div>
-                    <button onclick="copiarCuenta('1234-5678-9012')" class="mt-6 px-4 py-2 bg-wedding-gold hover:bg-wedding-gold/90 text-white text-xs font-bold uppercase rounded-full tracking-wider transition">
+                    <button onclick="copiarCuenta('1234-5678-9012')" class="w-full mt-6 px-4 py-2 bg-wedding-gold hover:bg-wedding-gold/90 text-white text-xs font-bold uppercase rounded-full tracking-wider transition">
                         Copiar Cuenta
                     </button>
                 </div>
 
                 <!-- Regalo Débora (Bóveda de Konoha) -->
-                <div class="bg-white rounded-2xl p-6 shadow-lg card-ninja flex flex-col justify-between items-center text-center">
-                    <div class="space-y-4">
+                <div class="bg-white rounded-2xl p-5 md:p-6 shadow-lg card-ninja flex flex-col justify-between items-center text-center">
+                    <div class="space-y-4 w-full">
                         <div class="w-16 h-16 bg-purple-100 text-purple-800 rounded-full flex items-center justify-center text-2xl mx-auto">
                             <i class="fa-solid fa-gem"></i>
                         </div>
                         <h4 class="font-title text-lg text-ninja-purple">Bóveda del Templo (Débora)</h4>
-                        <p class="text-sm text-stone-600 font-sans">Para asentar nuestras bases familiares y el equipamiento de nuestro nuevo palacio Hokage.</p>
+                        <p class="text-xs md:text-sm text-stone-600 font-sans">Para asentar nuestras bases familiares y el equipamiento de nuestro nuevo palacio Hokage.</p>
                         
-                        <div class="bg-stone-50 p-4 rounded-xl text-left space-y-2 font-mono text-xs text-stone-700">
+                        <div class="bg-stone-50 p-4 rounded-xl text-left space-y-2 font-mono text-[10px] md:text-xs text-stone-700 overflow-x-auto">
                             <p><strong>Banco:</strong> Banco del Fuego Celestial</p>
                             <p><strong>Número de Cuenta:</strong> 9876-5432-1098 (Corriente)</p>
                             <p><strong>Nombre:</strong> Débora Colón</p>
                         </div>
                     </div>
-                    <button onclick="copiarCuenta('9876-5432-1098')" class="mt-6 px-4 py-2 bg-ninja-purple hover:bg-ninja-purple/90 text-white text-xs font-bold uppercase rounded-full tracking-wider transition">
+                    <button onclick="copiarCuenta('9876-5432-1098')" class="w-full mt-6 px-4 py-2 bg-ninja-purple hover:bg-ninja-purple/90 text-white text-xs font-bold uppercase rounded-full tracking-wider transition">
                         Copiar Cuenta
                     </button>
                 </div>
@@ -447,13 +470,13 @@
     </section>
 
     <!-- SECTION 7: RSVP (FORMULARIO DE CONFIRMACIÓN) -->
-    <section id="rsvp" class="py-20 px-6 max-w-4xl mx-auto">
-        <div class="anime-border bg-ninja-cream rounded-3xl p-8 md:p-12 shadow-2xl relative">
+    <section id="rsvp" class="py-12 md:py-20 px-4 md:px-6 max-w-4xl mx-auto">
+        <div class="anime-border bg-ninja-cream rounded-3xl p-5 md:p-12 shadow-2xl relative">
             <div class="text-center space-y-4 mb-8">
-                <span class="text-xs uppercase font-bold tracking-widest text-wedding-rose bg-rose-100 px-4 py-1.5 rounded-full inline-block">Misión de Rango S</span>
-                <h2 class="font-title text-3xl text-stone-950">Registro de Asistencia</h2>
+                <span class="text-[10px] md:text-xs uppercase font-bold tracking-widest text-wedding-rose bg-rose-100 px-4 py-1.5 rounded-full inline-block">Misión de Rango S</span>
+                <h2 class="font-title text-2xl md:text-3xl text-stone-950">Registro de Asistencia</h2>
                 <div class="h-1 w-20 bg-wedding-gold mx-auto rounded-full"></div>
-                <p class="text-stone-600 font-serifElegant italic">Por favor, confirma tu asistencia antes del 15 de Diciembre de 2026 para asegurar tu asiento en la tripulación.</p>
+                <p class="text-stone-600 text-xs md:text-sm font-serifElegant italic">Por favor, confirma tu asistencia antes del 15 de Diciembre de 2026 para asegurar tu asiento en la tripulación.</p>
             </div>
 
             <!-- Formulario interactivo -->
@@ -461,11 +484,11 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
                         <label class="block text-xs uppercase font-bold text-wedding-rose tracking-wider mb-2">Nombre Completo</label>
-                        <input type="text" id="rsvp-name" required placeholder="Escribe tu nombre y apellido" class="w-full px-4 py-3 rounded-xl border border-rose-200 focus:ring-2 focus:ring-rose-500 focus:border-rose-500 outline-none transition">
+                        <input type="text" id="rsvp-name" required placeholder="Escribe tu nombre y apellido" class="w-full px-4 py-3 rounded-xl border border-rose-200 focus:ring-2 focus:ring-rose-500 focus:border-rose-500 outline-none text-sm transition">
                     </div>
                     <div>
                         <label class="block text-xs uppercase font-bold text-wedding-rose tracking-wider mb-2">¿Asistirás a la Alianza?</label>
-                        <select id="rsvp-status" required class="w-full px-4 py-3 rounded-xl border border-rose-200 focus:ring-2 focus:ring-rose-500 focus:border-rose-500 outline-none transition">
+                        <select id="rsvp-status" required class="w-full px-4 py-3 rounded-xl border border-rose-200 focus:ring-2 focus:ring-rose-500 focus:border-rose-500 outline-none text-sm transition">
                             <option value="">Selecciona una opción</option>
                             <option value="si">¡Sí, juro mi camino ninja y zarparé con ustedes!</option>
                             <option value="no">No podré asistir, me quedaré defendiendo la aldea</option>
@@ -476,7 +499,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
                         <label class="block text-xs uppercase font-bold text-wedding-rose tracking-wider mb-2">Número de Invitados</label>
-                        <select id="rsvp-guests" class="w-full px-4 py-3 rounded-xl border border-rose-200 focus:ring-2 focus:ring-rose-500 focus:border-rose-500 outline-none transition">
+                        <select id="rsvp-guests" class="w-full px-4 py-3 rounded-xl border border-rose-200 focus:ring-2 focus:ring-rose-500 focus:border-rose-500 outline-none text-sm transition">
                             <option value="1">Solo yo (1 Persona)</option>
                             <option value="2">Yo + 1 Acompañante (2 Personas)</option>
                             <option value="3">Grupo / Familia (3 Personas)</option>
@@ -485,22 +508,22 @@
                     </div>
                     <div>
                         <label class="block text-xs uppercase font-bold text-wedding-rose tracking-wider mb-2">Restricciones Alimenticias (Opcional)</label>
-                        <input type="text" id="rsvp-food" placeholder="Alergias, vegano, vegetariano, etc." class="w-full px-4 py-3 rounded-xl border border-rose-200 focus:ring-2 focus:ring-rose-500 focus:border-rose-500 outline-none transition">
+                        <input type="text" id="rsvp-food" placeholder="Alergias, vegano, vegetariano, etc." class="w-full px-4 py-3 rounded-xl border border-rose-200 focus:ring-2 focus:ring-rose-500 focus:border-rose-500 outline-none text-sm transition">
                     </div>
                 </div>
 
                 <div>
                     <label class="block text-xs uppercase font-bold text-wedding-rose tracking-wider mb-2">Canción indispensable para la fiesta (Opcional)</label>
-                    <input type="text" id="rsvp-song" placeholder="Canción - Artista (¡Se vale pedir openings de anime!)" class="w-full px-4 py-3 rounded-xl border border-rose-200 focus:ring-2 focus:ring-rose-500 focus:border-rose-500 outline-none transition">
+                    <input type="text" id="rsvp-song" placeholder="Canción - Artista (¡Se vale pedir openings de anime!)" class="w-full px-4 py-3 rounded-xl border border-rose-200 focus:ring-2 focus:ring-rose-500 focus:border-rose-500 outline-none text-sm transition">
                 </div>
 
                 <div>
                     <label class="block text-xs uppercase font-bold text-wedding-rose tracking-wider mb-2">Mensaje especial para Débora & Pablo</label>
-                    <textarea id="rsvp-message" rows="4" placeholder="Déjanos un consejo de matrimonio o tus mejores deseos al estilo pirata/shinobi..." class="w-full px-4 py-3 rounded-xl border border-rose-200 focus:ring-2 focus:ring-rose-500 focus:border-rose-500 outline-none transition"></textarea>
+                    <textarea id="rsvp-message" rows="4" placeholder="Déjanos un consejo de matrimonio o tus mejores deseos al estilo pirata/shinobi..." class="w-full px-4 py-3 rounded-xl border border-rose-200 focus:ring-2 focus:ring-rose-500 focus:border-rose-500 outline-none text-sm transition"></textarea>
                 </div>
 
                 <div class="text-center pt-4">
-                    <button type="submit" class="bg-gradient-to-r from-pirate-red to-ninja-red text-white hover:scale-105 active:scale-95 transition shadow-lg px-8 py-4 rounded-full font-bold uppercase tracking-wider text-sm flex items-center justify-center space-x-2 mx-auto w-full md:w-auto">
+                    <button type="submit" class="bg-gradient-to-r from-pirate-red to-ninja-red text-white hover:scale-105 active:scale-95 transition shadow-lg px-8 py-4 rounded-full font-bold uppercase tracking-wider text-xs md:text-sm flex items-center justify-center space-x-2 mx-auto w-full md:w-auto">
                         <i class="fa-solid fa-paper-plane"></i>
                         <span>Firmar el Registro de Alianza</span>
                     </button>
@@ -508,12 +531,12 @@
             </form>
 
             <!-- Mensaje de confirmación dinámico -->
-            <div id="rsvp-success-modal" class="hidden absolute inset-0 bg-white/95 rounded-3xl flex flex-col items-center justify-center p-8 text-center space-y-6 z-20">
-                <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-4xl shadow-md">
+            <div id="rsvp-success-modal" class="hidden absolute inset-0 bg-white/95 rounded-3xl flex flex-col items-center justify-center p-6 md:p-8 text-center space-y-6 z-20">
+                <div class="w-16 h-16 md:w-20 md:h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-3xl md:text-4xl shadow-md">
                     <i class="fa-solid fa-circle-check"></i>
                 </div>
-                <h3 class="font-title text-2xl text-stone-950">¡Misión Registrada Exitosamente!</h3>
-                <p class="text-stone-600 max-w-md mx-auto">
+                <h3 class="font-title text-xl md:text-2xl text-stone-950">¡Misión Registrada Exitosamente!</h3>
+                <p class="text-stone-600 text-xs md:text-sm max-w-md mx-auto">
                     Tu pergamino de confirmación ha sido recibido por el equipo de Débora y Pablo. ¡La alianza se fortalece con tu presencia!
                 </p>
                 <button onclick="reiniciarFormulario()" class="px-6 py-2 bg-rose-100 text-wedding-rose hover:bg-rose-200 font-bold uppercase text-xs tracking-wider rounded-full transition">
@@ -524,27 +547,27 @@
     </section>
 
     <!-- FOOTER / CIERRE -->
-    <footer class="bg-stone-950 text-white py-16 px-6 text-center relative overflow-hidden">
+    <footer class="bg-stone-950 text-white py-12 md:py-16 px-4 md:px-6 text-center relative overflow-hidden">
         <div class="max-w-4xl mx-auto space-y-6 relative z-10">
-            <h2 class="font-title text-3xl text-pirate-gold">¡Nos vemos en la Gran Ruta de la Vida!</h2>
-            <p class="text-stone-300 font-serifElegant italic max-w-xl mx-auto text-lg">
+            <h2 class="font-title text-2xl md:text-3xl text-pirate-gold">¡Nos vemos en la Gran Ruta de la Vida!</h2>
+            <p class="text-stone-300 font-serifElegant italic max-w-xl mx-auto text-sm md:text-lg">
                 "Un pirata no olvida a sus nakamas, y un shinobi nunca rompe una promesa. ¡Gracias por acompañarnos en este gran paso!"
             </p>
             
-            <div class="flex justify-center space-x-6 py-6 text-xl text-pirate-gold">
+            <div class="flex justify-center space-x-6 py-4 md:py-6 text-lg md:text-xl text-pirate-gold">
                 <i class="fa-solid fa-anchor float-animation"></i>
                 <i class="fa-solid fa-heart animate-pulse"></i>
                 <i class="fa-solid fa-leaf float-animation" style="animation-delay: 2s"></i>
             </div>
             
-            <p class="text-xs text-stone-400 font-mono tracking-widest uppercase">
+            <p class="text-[10px] md:text-xs text-stone-400 font-mono tracking-widest uppercase">
                 Débora Colón & Pablo Díaz — Bodas 2027
             </p>
         </div>
     </footer>
 
     <!-- Notificación Flotante para Copiado de Cuenta -->
-    <div id="toast" class="fixed top-24 right-6 bg-wedding-rose text-white text-xs uppercase font-bold tracking-wider px-6 py-3 rounded-xl shadow-2xl border border-rose-700 transform translate-x-80 opacity-0 transition-all duration-300 z-50">
+    <div id="toast" class="fixed top-24 right-6 bg-wedding-rose text-white text-xxs md:text-xs uppercase font-bold tracking-wider px-5 py-2.5 md:px-6 md:py-3 rounded-xl shadow-2xl border border-rose-700 transform translate-x-80 opacity-0 transition-all duration-300 z-50">
         ¡Cuenta copiada al portapapeles!
     </div>
 
@@ -552,6 +575,18 @@
     <script>
         // Fecha del evento actualizada: 30 de Enero de 2027 a las 17:00 (5:00 PM)
         const weddingDate = new Date("January 30, 2027 17:00:00").getTime();
+
+        // Control del menú móvil
+        const mobileMenu = document.getElementById('mobile-menu');
+        const openMenuBtn = document.getElementById('open-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('translate-x-full');
+        }
+
+        openMenuBtn.addEventListener('click', toggleMenu);
+        closeMenuBtn.addEventListener('click', toggleMenu);
 
         // Cuenta Regresiva
         const countdown = setInterval(function() {
@@ -639,19 +674,19 @@
             height = canvas.height = window.innerHeight;
         });
 
-        const petalCount = 45;
+        const petalCount = 30; // Reducido ligeramente para optimizar rendimiento en móviles
         const petals = [];
 
         class Petal {
             constructor() {
                 this.x = Math.random() * width;
                 this.y = Math.random() * height - height;
-                this.size = Math.random() * 8 + 6;
-                this.speedX = Math.random() * 1.5 - 0.5;
-                this.speedY = Math.random() * 1 + 1;
+                this.size = Math.random() * 6 + 5;
+                this.speedX = Math.random() * 1.2 - 0.4;
+                this.speedY = Math.random() * 0.8 + 0.8;
                 this.angle = Math.random() * 360;
-                this.spin = Math.random() * 2 - 1;
-                this.opacity = Math.random() * 0.4 + 0.4;
+                this.spin = Math.random() * 1.6 - 0.8;
+                this.opacity = Math.random() * 0.3 + 0.4;
             }
 
             update() {
@@ -683,6 +718,7 @@
         }
 
         function init() {
+            petals.length = 0;
             for (let i = 0; i < petalCount; i++) {
                 petals.push(new Petal());
             }
